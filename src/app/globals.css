@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Gold — drawn from the HUB logo */
+  --color-gold-300: #f6d77a;
+  --color-gold-400: #f0c64f;
+  --color-gold-500: #e3aa2b;
+  --color-gold-600: #c98e16;
+  --color-gold-700: #a4710f;
+
+  /* Ink / charcoal */
+  --color-ink: #0b0b0d;
+  --color-charcoal: #161618;
+  --color-charcoal-2: #1f1f22;
+  --color-cream: #f7f5ef;
+
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  color: #1a1a1c;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* Gold gradient text + fills, echoing the logo's metallic look */
+.text-gold-grad {
+  background: linear-gradient(100deg, #f6d77a 0%, #e3aa2b 45%, #a4710f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-gold-grad {
+  background: linear-gradient(120deg, #f6d77a 0%, #e3aa2b 50%, #c98e16 100%);
+}
+
+.kicker {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+/* Reveal on scroll */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; }
+.reveal.in-view { animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.reveal-delay-1.in-view { animation-delay: 0.08s; }
+.reveal-delay-2.in-view { animation-delay: 0.16s; }
+.reveal-delay-3.in-view { animation-delay: 0.24s; }
+.reveal-delay-4.in-view { animation-delay: 0.32s; }
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 30s linear infinite; }
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.animate-floaty { animation: floaty 5s ease-in-out infinite; }
+
+a, button { outline-color: var(--color-gold-500); }
+::selection { background: #e3aa2b; color: #0b0b0d; }
