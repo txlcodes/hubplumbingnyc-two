@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { redCarpet, site } from "@/lib/site";
 import Reveal from "./Reveal";
+import TiltCard from "./TiltCard";
 
 const icons: Record<string, LucideIcon> = {
   Sparkles,
@@ -61,18 +62,19 @@ export default function RedCarpet() {
             {redCarpet.map((r, i) => {
               const Icon = icons[r.icon] ?? Sparkles;
               return (
-                <Reveal
-                  key={r.title}
-                  delay={((i % 4) + 1) as 1 | 2 | 3 | 4}
-                  className="border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-gold-500/40"
-                >
-                  <span className="grid place-items-center h-11 w-11 bg-gold-500/15 text-gold-400">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-4 text-lg text-white">{r.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">
-                    {r.desc}
-                  </p>
+                <Reveal key={r.title} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
+                  <TiltCard
+                    max={7}
+                    className="h-full border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-gold-500/40"
+                  >
+                    <span className="tilt-layer grid place-items-center h-11 w-11 bg-gold-500/15 text-gold-400">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="tilt-layer-sm mt-4 text-lg text-white">{r.title}</h3>
+                    <p className="tilt-layer-sm mt-2 text-sm leading-relaxed text-white/65">
+                      {r.desc}
+                    </p>
+                  </TiltCard>
                 </Reveal>
               );
             })}

@@ -95,3 +95,83 @@ h1, h2, h3, h4, h5 {
 
 a, button { outline-color: var(--color-gold-500); }
 ::selection { background: #e3aa2b; color: #0b0b0d; }
+
+/* ============================================================
+   3D + motion layer
+   ============================================================ */
+
+/* Perspective container + tilt card */
+.scene { perspective: 1100px; }
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  will-change: transform;
+}
+.tilt-layer { transform: translateZ(40px); transform-style: preserve-3d; }
+.tilt-layer-sm { transform: translateZ(22px); }
+
+/* Gold glow that follows hover */
+.glow-on-hover { position: relative; }
+.glow-on-hover::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(227, 170, 43, 0.18),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.glow-on-hover:hover::after { opacity: 1; }
+
+/* Floating 3D shapes in the hero */
+@keyframes float3d {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -22px, 0) rotate(8deg); }
+}
+.float3d { animation: float3d 9s ease-in-out infinite; }
+.float3d-slow { animation: float3d 13s ease-in-out infinite; }
+
+/* Shimmer sweep across gold elements */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(
+    100deg,
+    #c98e16 0%, #f6d77a 20%, #fff7e0 30%, #f6d77a 40%, #c98e16 60%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* Reveal with 3D entrance */
+@keyframes fadeUp3d {
+  from { opacity: 0; transform: perspective(900px) translateY(40px) rotateX(-12deg); }
+  to   { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg); }
+}
+.reveal-3d { opacity: 0; }
+.reveal-3d.in-view { animation: fadeUp3d 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+/* Scroll-down hint */
+@keyframes scrolldot {
+  0% { transform: translateY(0); opacity: 0; }
+  35% { opacity: 1; }
+  70% { transform: translateY(14px); opacity: 0; }
+  100% { opacity: 0; }
+}
+.scrolldot { animation: scrolldot 2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt { transform: none !important; }
+  .float3d, .float3d-slow, .shimmer, .animate-marquee, .animate-floaty { animation: none; }
+  .reveal-3d { opacity: 1; }
+}

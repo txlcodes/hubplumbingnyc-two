@@ -1,5 +1,6 @@
 import { stats } from "@/lib/site";
 import Reveal from "./Reveal";
+import CountUp from "./CountUp";
 
 export default function Stats() {
   return (
@@ -11,9 +12,10 @@ export default function Stats() {
             delay={((i % 4) + 1) as 1 | 2 | 3 | 4}
             className="text-center"
           >
-            <div className="text-4xl sm:text-5xl font-extrabold font-display text-ink">
-              {s.value}
-            </div>
+            <CountUp
+              value={s.value}
+              className="block text-4xl sm:text-5xl font-extrabold font-display text-ink"
+            />
             <div className="mt-2 text-sm font-bold uppercase tracking-wider text-ink/70">
               {s.label}
             </div>
